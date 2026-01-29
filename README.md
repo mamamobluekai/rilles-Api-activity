@@ -56,11 +56,3 @@
 
 ### GET /api/v1/rooms
 ![Get all rooms](getRooms.png)
-
-
-### GET /api/v1/rooms/101
-![Get single room](getSingle.png)
-
-
-
-# rilles-api-activity
