@@ -1,4 +1,4 @@
-# RESTful API Activity - Hotel Room Management API
+# RESTful API Activity - Dexter Rilles
 
 
 ## Best Practices Implementation
