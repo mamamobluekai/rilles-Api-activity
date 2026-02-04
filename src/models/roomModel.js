@@ -1,32 +1,23 @@
-const rooms = [
-    {
-        id: 101,
-        type: 'Single',
-        price: 100,
-        isBooked: false,
-        features: ['WiFi', 'TV'],
+const mongoose = require('mongoose');
+// This is the “Rule Book® for a Room
+const roomSchema = new mongoose. Schema( {
+    roomNumber: {
+        type: Number, // Wumber: 101
+        required: true,
+        unique: true, // No duplicate room numbers allowed
     },
-    {
-        id: 102,
-        type: 'Double',
-        price: 150,
-        isBooked: true,
-        features: ['WiFi', 'TV', 'Mini-Bar'],
-
+    type: {
+        type: String, // Text: "Single®, “Suite”
+        required: true,
     },
-    {
-        id: 201,
-        type: 'Suite',
-        price: 300,
-        isBooked: false,
-        features: ['WiFi', 'TV', 'Mini-Bar', 'Jacuzzi'],
+    price: {
+        type: Number,
+        required: true,
     },
-    {
-        id: 202,
-        type: 'Single',
-        price: 100,
-        isBooked: false,
-        features: ['WiFi'],
+    isBooked: {
+        type: Boolean, // True or False
+        default: false, // Assume room is empty (False) at first
     },
-];
-module.exports = rooms;
+    features: [String], // A list of words: ["WiFi®, *Tv*, “Bath"]
+});
+module. exports = mongoose.model('Room', roomSchema);
