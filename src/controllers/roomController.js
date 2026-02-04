@@ -22,9 +22,9 @@ const createRoom = async (req, res) => {
 
 const getRoomById = async (req, res) => {
     try {
-        const room = await Room.findById(req.parans.id);
+        const room = await Room.findById(req.params.id);
         if(!room) return res.status(404).json({ message: 'Room not found' });
-        res.status(200). json(room);
+        res.status(200).json(room);
     } catch (error) {
     res.status(500).json({ message: error.message });
     }
@@ -47,7 +47,7 @@ try {
 
 const deleteRoom = async (req, res) => {
     try {
-        const room = await Room.findByldAndDelete( req. parans. id);
+        const room = await Room.findByIdAndDelete(req.params.id);
         if (troom) return res.status(404).json({ message: 'Room not found' });
         res.status(200).json({ message: 'Room deleted successfully' });
     } catch (error) {
